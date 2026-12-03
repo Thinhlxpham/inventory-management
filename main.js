@@ -1,3 +1,4 @@
+const productContainer = document.querySelector("#product");
 // Get all product
 async function fetchData() {
   try {
@@ -6,7 +7,6 @@ async function fetchData() {
       throw new Error("HTTP error ! Status: ", response.status);
     }
     const data = await response.json();
-    const productContainer = document.querySelector("#product");
 
     const html = data
       .map((item) => {
@@ -19,20 +19,22 @@ async function fetchData() {
                     <td>${item.price}</td>
                     <td><img src="${imageUrl || ""}" alt="${item.title}" width="100"></td>
 <td>
-                        <button onclick="editProduct(${item.id})">Edit</button>
-                        <button class="delete-button" onclick="deleteProduct(${item.id})">Delete</button>
+                        <button class="edit-button" data-id="${item.id}" onclick="editProduct(${item.id})">Edit</button>
+                        <button class="delete-button" data-id="${item.id}" onclick="deleteProduct(${item.id})">Delete</button>
                     </td>
                 </tr>`;
       })
       .join("");
     productContainer.innerHTML = html;
-    console.log(data);
+    return data;
   } catch (error) {
     console.error("Lỗi fetch API: ", error);
     return error;
   }
 }
 fetchData();
+
+// Delete Product
 
 async function deleteProduct(itemId) {
   try {
@@ -45,12 +47,14 @@ async function deleteProduct(itemId) {
     if (!response.ok) {
       throw new Error("HTTP error ! Status: ", response.status);
     }
+    alert(`Product id ${itemId} was deleted successfully!`);
     await fetchData();
   } catch (err) {
     console.error("Fail delete item: ", err);
     return err;
   }
 }
+
 // Add product
 const addProducts = document.getElementById("addProducts");
 const productForm = document.getElementById("productModal");
@@ -88,8 +92,9 @@ addSave.addEventListener("click", async (event) => {
     image: imageInput.value.trim(),
   };
   await addProductsList(newProducts);
-
+  alert("Sản phẩm tạo thành công!");
   productForm.style.display = "none";
+  return;
 });
 // Close form
 const closeBtn = document.getElementById("closeModal");
