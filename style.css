@@ -198,11 +198,12 @@ button:nth-child(2) {
   background-color: #777;
   color: white;
 }
-#deleteForm {
+.delete-form {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 15px;
+  display: none;
 }
 
 @media (max-width: 480px) {
